@@ -45,3 +45,18 @@ For a local Collector listening with the supplied
 ```sh
 OTEL_EXPORTER_OTLP_ENDPOINT=http://127.0.0.1:4318 go run ./examples/otlp
 ```
+
+## Outbox telemetry
+
+Framework transactional recording and relay operations use the normal observer
+and preserve producer trace correlation across relay attempts. Recording success
+is provisional until the caller's SQL transaction commits. Message IDs and attempt
+IDs are not metric labels.
+
+Register a configured store with `instrumentation.ObserveOutbox("orders", store)`;
+include `"orders"` in `Options.Operations`. This registers
+`hypercube.outbox.messages` (pending, leased, blocked and sent) and
+`hypercube.outbox.oldest_unsent_age` in seconds. Names are explicitly configured,
+not taken from records. Collection has a two-second SQL budget and propagates
+collection errors without reporting zero backlog. `Close` unregisters callbacks
+without closing the store, database, or telemetry providers.
