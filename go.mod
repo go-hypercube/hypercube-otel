@@ -3,7 +3,9 @@ module github.com/go-hypercube/hypercube-otel
 go 1.27.3
 
 require (
-	github.com/go-hypercube/go-hypercube v0.0.0-20261230021522-fd51b11efdfc
+	github.com/go-hypercube/go-hypercube v0.0.0-20261231121112-52c90298e2df
+	github.com/go-hypercube/hypercube-queue-memory v0.0.0-20261003003617-851cf943d034
+	github.com/mattn/go-sqlite3 v1.14.32
 	go.opentelemetry.io/otel v1.48.0
 	go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetrichttp v1.48.0
 	go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp v1.48.0
@@ -19,7 +21,6 @@ require (
 	github.com/gabriel-vasile/mimetype v1.4.16 // indirect
 	github.com/go-co-op/gocron/v2 v2.22.0 // indirect
 	github.com/go-hypercube/hypercube-cache-memory v0.2.0 // indirect
-	github.com/go-hypercube/hypercube-queue-memory v0.0.0-20261003003617-851cf943d034 // indirect
 	github.com/go-jose/go-jose/v4 v4.1.4 // indirect
 	github.com/go-logr/logr v1.4.4 // indirect
 	github.com/go-logr/stdr v1.2.2 // indirect
